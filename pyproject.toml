@@ -39,3 +39,11 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
+
+
+[tool.uv]
+package = true
+
+[tool.uv.build-backend]
+module-name = "ingestion"
+module-root = ""
