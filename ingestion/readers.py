@@ -1,8 +1,6 @@
-
 from pathlib import Path
 
 import pandas as pd
-
 
 SUPPORTED_FORMATS = {".csv", ".json"}
 
@@ -18,16 +16,12 @@ def read_source_file(file_path: Path) -> pd.DataFrame:
     file_path = Path(file_path)
 
     if not file_path.exists():
-        raise FileNotFoundError(
-            f"Source file not found: {file_path}"
-        )
+        raise FileNotFoundError(f"Source file not found: {file_path}")
 
     extension = file_path.suffix.lower()
 
     if extension not in SUPPORTED_FORMATS:
-        raise ValueError(
-            f"Unsupported file format: {extension}"
-        )
+        raise ValueError(f"Unsupported file format: {extension}")
 
     if extension == ".csv":
         df = pd.read_csv(file_path, encoding="utf-8-sig")
@@ -36,9 +30,7 @@ def read_source_file(file_path: Path) -> pd.DataFrame:
         df = pd.read_json(file_path)
 
     if df.empty:
-        raise ValueError(
-            f"Source file contains no records: {file_path}"
-        )
+        raise ValueError(f"Source file contains no records: {file_path}")
 
     return df
 

@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -9,7 +8,6 @@ from ingestion.readers import (
     read_source_file,
     validate_dataframe,
 )
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,9 +43,7 @@ def ingest_file(
         index=False,
     )
 
-    bronze_df["_record_hash"] = record_hashes.map(
-        lambda value: f"{value:016x}"
-    )
+    bronze_df["_record_hash"] = record_hashes.map(lambda value: f"{value:016x}")
 
     # Determine the source system.
     source_system = source_file.parent.name.lower()

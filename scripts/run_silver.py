@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import pandas as pd
@@ -10,7 +9,6 @@ from transformations.silver.quality import (
     split_valid_records,
     validate_foreign_key,
 )
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -151,13 +149,10 @@ def main():
     # 1. Read and perform basic quality validation.
 
     for dataset, config in CONFIG.items():
-
         source = BRONZE_DIR / f"{dataset}.parquet"
 
         if not source.exists():
-            raise FileNotFoundError(
-                f"Bronze dataset not found: {source}"
-            )
+            raise FileNotFoundError(f"Bronze dataset not found: {source}")
 
         df = pd.read_parquet(source)
 
@@ -174,18 +169,12 @@ def main():
         valid_data[dataset] = valid
         quarantine_data[dataset] = invalid
 
-        print(
-            f"{dataset}: "
-            f"{len(valid)} valid, "
-            f"{len(invalid)} quarantined"
-        )
+        print(f"{dataset}: {len(valid)} valid, {len(invalid)} quarantined")
 
     # 2. Referential integrity validation.
 
     for dataset, relationships in FOREIGN_KEYS.items():
-
         for column, reference, reference_column in relationships:
-
             valid, invalid = validate_foreign_key(
                 valid_data[dataset],
                 column,
@@ -196,7 +185,6 @@ def main():
             valid_data[dataset] = valid
 
             if not invalid.empty:
-
                 quarantine_data[dataset] = pd.concat(
                     [
                         quarantine_data[dataset],
@@ -211,14 +199,11 @@ def main():
     total_quarantined = 0
 
     for dataset in CONFIG:
-
         valid = valid_data[dataset]
         invalid = quarantine_data[dataset]
 
         silver_file = SILVER_DIR / f"{dataset}.parquet"
-        quarantine_file = (
-            QUARANTINE_DIR / f"{dataset}.parquet"
-        )
+        quarantine_file = QUARANTINE_DIR / f"{dataset}.parquet"
 
         silver_file.parent.mkdir(
             parents=True,

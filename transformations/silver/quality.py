@@ -1,4 +1,3 @@
-
 import pandas as pd
 
 
@@ -9,9 +8,7 @@ def validate_columns(
     missing = set(required_columns) - set(df.columns)
 
     if missing:
-        raise ValueError(
-            f"Missing required columns: {sorted(missing)}"
-        )
+        raise ValueError(f"Missing required columns: {sorted(missing)}")
 
 
 def split_valid_records(
@@ -39,11 +36,7 @@ def split_valid_records(
         nonlocal reasons
 
         reasons.loc[mask] = reasons.loc[mask].apply(
-            lambda current: (
-                f"{current}; {message}"
-                if current
-                else message
-            )
+            lambda current: f"{current}; {message}" if current else message
         )
 
     # Required fields
@@ -54,9 +47,7 @@ def split_valid_records(
         )
 
     # Duplicate primary keys
-    duplicates = result[primary_key].duplicated(
-        keep="first"
-    )
+    duplicates = result[primary_key].duplicated(keep="first")
 
     add_reason(
         duplicates,
@@ -101,13 +92,9 @@ def split_valid_records(
 
     valid_records = result.loc[valid_mask].copy()
 
-    quarantined_records = result.loc[
-        ~valid_mask
-    ].copy()
+    quarantined_records = result.loc[~valid_mask].copy()
 
-    quarantined_records["_quality_errors"] = (
-        reasons.loc[~valid_mask]
-    )
+    quarantined_records["_quality_errors"] = reasons.loc[~valid_mask]
 
     return valid_records, quarantined_records
 
@@ -119,16 +106,12 @@ def validate_foreign_key(
     reference_column: str,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
 
-    valid_mask = df[column].isin(
-        reference_df[reference_column]
-    )
+    valid_mask = df[column].isin(reference_df[reference_column])
 
     valid = df.loc[valid_mask].copy()
 
     invalid = df.loc[~valid_mask].copy()
 
-    invalid["_quality_errors"] = (
-        f"INVALID_FOREIGN_KEY:{column}"
-    )
+    invalid["_quality_errors"] = f"INVALID_FOREIGN_KEY:{column}"
 
     return valid, invalid

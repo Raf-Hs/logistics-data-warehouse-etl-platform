@@ -1,4 +1,3 @@
-
 import pandas as pd
 import pytest
 
@@ -10,9 +9,7 @@ from transformations.silver.quality import (
 
 
 def test_normalize_strings():
-    df = pd.DataFrame({
-        "name": [" Customer A ", " Product B "]
-    })
+    df = pd.DataFrame({"name": [" Customer A ", " Product B "]})
 
     result = normalize_strings(df)
 
@@ -21,10 +18,12 @@ def test_normalize_strings():
 
 
 def test_duplicate_primary_keys_are_quarantined():
-    df = pd.DataFrame({
-        "customer_id": [1, 1, 2],
-        "customer_name": ["A", "A", "B"],
-    })
+    df = pd.DataFrame(
+        {
+            "customer_id": [1, 1, 2],
+            "customer_name": ["A", "A", "B"],
+        }
+    )
 
     valid, invalid = split_valid_records(
         df,
@@ -37,10 +36,12 @@ def test_duplicate_primary_keys_are_quarantined():
 
 
 def test_null_required_fields_are_quarantined():
-    df = pd.DataFrame({
-        "customer_id": [1, 2],
-        "customer_name": ["A", None],
-    })
+    df = pd.DataFrame(
+        {
+            "customer_id": [1, 2],
+            "customer_name": ["A", None],
+        }
+    )
 
     valid, invalid = split_valid_records(
         df,
@@ -53,10 +54,12 @@ def test_null_required_fields_are_quarantined():
 
 
 def test_negative_values_are_quarantined():
-    df = pd.DataFrame({
-        "product_id": [1, 2],
-        "unit_weight": [10.5, -5.0],
-    })
+    df = pd.DataFrame(
+        {
+            "product_id": [1, 2],
+            "unit_weight": [10.5, -5.0],
+        }
+    )
 
     valid, invalid = split_valid_records(
         df,
@@ -70,13 +73,9 @@ def test_negative_values_are_quarantined():
 
 
 def test_invalid_foreign_key_is_quarantined():
-    df = pd.DataFrame({
-        "customer_id": [1, 2, 3]
-    })
+    df = pd.DataFrame({"customer_id": [1, 2, 3]})
 
-    reference = pd.DataFrame({
-        "customer_id": [1, 2]
-    })
+    reference = pd.DataFrame({"customer_id": [1, 2]})
 
     valid, invalid = validate_foreign_key(
         df,
@@ -90,9 +89,7 @@ def test_invalid_foreign_key_is_quarantined():
 
 
 def test_missing_columns_raise_error():
-    df = pd.DataFrame({
-        "customer_id": [1]
-    })
+    df = pd.DataFrame({"customer_id": [1]})
 
     with pytest.raises(ValueError):
         split_valid_records(

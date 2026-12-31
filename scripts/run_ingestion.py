@@ -1,11 +1,9 @@
-
+import sys
 from pathlib import Path
 from uuid import uuid4
-import sys
 
-from ingestion.bronze import ingest_file
 from ingestion.audit import save_audit_report
-
+from ingestion.bronze import ingest_file
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
@@ -19,20 +17,14 @@ def main():
 
     batch_id = str(uuid4())
 
-    source_files = sorted(
-        list(RAW_DIR.rglob("*.csv"))
-        + list(RAW_DIR.rglob("*.json"))
-    )
+    source_files = sorted(list(RAW_DIR.rglob("*.csv")) + list(RAW_DIR.rglob("*.json")))
 
     if not source_files:
-        raise FileNotFoundError(
-            "No CSV or JSON files found in data/raw"
-        )
+        raise FileNotFoundError("No CSV or JSON files found in data/raw")
 
     results = []
 
     for source_file in source_files:
-
         print(f"Processing: {source_file.name}")
 
         try:
@@ -43,22 +35,21 @@ def main():
 
             results.append(result)
 
-            print(
-                f"SUCCESS: {result['records_written']} records"
-            )
+            print(f"SUCCESS: {result['records_written']} records")
 
         except Exception as error:
-
             print(f"FAILED: {error}")
 
-            results.append({
-                "source_file": str(source_file),
-                "batch_id": batch_id,
-                "records_read": 0,
-                "records_written": 0,
-                "status": "FAILED",
-                "error": str(error),
-            })
+            results.append(
+                {
+                    "source_file": str(source_file),
+                    "batch_id": batch_id,
+                    "records_read": 0,
+                    "records_written": 0,
+                    "status": "FAILED",
+                    "error": str(error),
+                }
+            )
 
     audit_file = save_audit_report(results)
 

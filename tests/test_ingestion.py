@@ -1,4 +1,3 @@
-
 import pandas as pd
 import pytest
 
@@ -11,10 +10,12 @@ from ingestion.readers import (
 def test_read_csv(tmp_path):
     file_path = tmp_path / "customers.csv"
 
-    pd.DataFrame({
-        "customer_id": [1, 2],
-        "customer_name": ["Customer A", "Customer B"],
-    }).to_csv(file_path, index=False)
+    pd.DataFrame(
+        {
+            "customer_id": [1, 2],
+            "customer_name": ["Customer A", "Customer B"],
+        }
+    ).to_csv(file_path, index=False)
 
     result = read_source_file(file_path)
 
@@ -25,10 +26,12 @@ def test_read_csv(tmp_path):
 def test_read_json(tmp_path):
     file_path = tmp_path / "shipments.json"
 
-    pd.DataFrame({
-        "shipment_id": [1, 2],
-        "shipping_cost": [100, 200],
-    }).to_json(file_path, orient="records")
+    pd.DataFrame(
+        {
+            "shipment_id": [1, 2],
+            "shipping_cost": [100, 200],
+        }
+    ).to_json(file_path, orient="records")
 
     result = read_source_file(file_path)
 

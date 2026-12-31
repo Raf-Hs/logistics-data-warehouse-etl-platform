@@ -1,8 +1,6 @@
-
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,12 +19,8 @@ def save_audit_report(results: list[dict]) -> Path:
         "batch_id": batch_id,
         "execution_timestamp": timestamp.isoformat(),
         "total_files": len(results),
-        "total_records_read": sum(
-            item["records_read"] for item in results
-        ),
-        "total_records_written": sum(
-            item["records_written"] for item in results
-        ),
+        "total_records_read": sum(item["records_read"] for item in results),
+        "total_records_written": sum(item["records_written"] for item in results),
         "status": (
             "SUCCESS"
             if all(item["status"] == "SUCCESS" for item in results)
