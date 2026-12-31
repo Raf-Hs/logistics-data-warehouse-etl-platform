@@ -141,7 +141,7 @@ def test_updated_records_preserve_history():
     historical = second["history"].iloc[0]
 
     assert historical["shipping_cost"] == 100
-    assert historical["_is_current"] == False
+    assert not historical["_is_current"]
 
     assert second["current"].iloc[0]["shipping_cost"] == 350
 
