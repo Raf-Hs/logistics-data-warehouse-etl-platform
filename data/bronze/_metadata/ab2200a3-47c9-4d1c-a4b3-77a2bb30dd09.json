@@ -1,0 +1,110 @@
+{
+    "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+    "execution_timestamp": "2026-12-31T02:41:47.678547+00:00",
+    "total_files": 10,
+    "total_records_read": 8603,
+    "total_records_written": 8603,
+    "status": "SUCCESS",
+    "files": [
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\erp\\customers.csv",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\erp\\customers.parquet",
+            "source_system": "erp",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 100,
+            "records_written": 100,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:40.613541+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\erp\\product_suppliers.csv",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\erp\\product_suppliers.parquet",
+            "source_system": "erp",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 300,
+            "records_written": 300,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.376606+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\erp\\products.csv",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\erp\\products.parquet",
+            "source_system": "erp",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 200,
+            "records_written": 200,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.401492+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\erp\\suppliers.csv",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\erp\\suppliers.parquet",
+            "source_system": "erp",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 30,
+            "records_written": 30,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.423364+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\tms\\carriers.csv",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\tms\\carriers.parquet",
+            "source_system": "tms",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 15,
+            "records_written": 15,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.451790+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\tms\\shipment_events.json",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\tms\\shipment_events.parquet",
+            "source_system": "tms",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 3445,
+            "records_written": 3445,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.501892+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\tms\\shipment_items.csv",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\tms\\shipment_items.parquet",
+            "source_system": "tms",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 2503,
+            "records_written": 2503,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.552125+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\tms\\shipments.json",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\tms\\shipments.parquet",
+            "source_system": "tms",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 1000,
+            "records_written": 1000,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.601734+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\wms\\inventory.csv",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\wms\\inventory.parquet",
+            "source_system": "wms",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 1000,
+            "records_written": 1000,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.637585+00:00"
+        },
+        {
+            "source_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\raw\\wms\\warehouses.csv",
+            "output_file": "C:\\Users\\Rafae\\Downloads\\projects\\logistics\\data\\bronze\\wms\\warehouses.parquet",
+            "source_system": "wms",
+            "batch_id": "ab2200a3-47c9-4d1c-a4b3-77a2bb30dd09",
+            "records_read": 10,
+            "records_written": 10,
+            "status": "SUCCESS",
+            "ingested_at": "2026-12-31T02:41:47.663156+00:00"
+        }
+    ]
+}
