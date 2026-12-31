@@ -1,0 +1,9 @@
+{
+    "dataset": "wms/warehouses",
+    "last_batch_id": "95ea67de-8ce3-4ef3-b83c-70c1e89330b0",
+    "last_processed_at": "2026-12-31T03:08:27.784864+00:00",
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 10,
+    "status": "SUCCESS"
+}
